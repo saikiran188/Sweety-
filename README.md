@@ -283,28 +283,34 @@ npm run build
 
 ---
 
-## 15. Screenshots
+## 15. Screenshots & Screen Recording
 
-> Run the frontend (`npm run dev`) and backend (`npm run dev`) locally to preview the Login, Registration, Dashboard Overview, My Readings table, and Health Reports pages.
+- **Demo Account (Seeded via `npm run db:seed`)**:
+  - **Email**: `demo@sweety.health`
+  - **Password**: `DemoPass123!`
+- **Screenshots**: Add captured screenshots to `docs/screenshots/` (`login.png`, `dashboard.png`, `readings.png`, `reports.png`) so they render directly on GitHub:
+  - Login Page: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/login.png`
+  - Dashboard Overview: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/dashboard.png`
+  - My Readings: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/readings.png`
+  - Health Reports: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/reports.png`
+- **Screen Recording (2–3 min walkthrough)**:
+  - Demo Video URL: `<Add Loom / YouTube / Google Drive link here>`
 
 ---
 
-## 16. Assumptions
+## 16. Notes (Assumptions, Limitations & Future Improvements)
 
-- Time-of-day comparison for "future date" uses the server's local calendar date (`YYYY-MM-DD`) and PostgreSQL `DATE` strings (`OID 1082` parsed as raw `YYYY-MM-DD` strings) to avoid UTC off-by-one shifts.
-- Newly registered users are automatically signed in with an HTTP-only JWT cookie.
+### Assumptions
+- **Date-Only Handling**: Time-of-day comparison for "future date" uses the local calendar date (`YYYY-MM-DD`), and PostgreSQL `DATE` values (`OID 1082`) are parsed as raw `YYYY-MM-DD` strings in `node-postgres` to avoid UTC off-by-one timezone shifts.
+- **Immediate Session on Registration**: Newly registered users are automatically signed in with an HTTP-only JWT cookie.
+- **Glucose Units & Ranges**: All readings are stored as whole integers in `mg/dL` between `40` and `600`, with up to 4 fixed daily slots (`MORNING_FASTING`, `AFTER_BREAKFAST`, `AFTER_LUNCH`, `AFTER_DINNER`).
 
----
-
-## 17. Known Limitations
-
+### Known Limitations
 - Rate limiting uses an in-memory store (`express-rate-limit`), which resets on server restart and is per-process.
 - Integration tests (`server/tests/api.test.js`) require a running PostgreSQL instance with `sweety_test_db` created.
 
----
-
-## 18. Future Improvements
-
-- Export reports to PDF / CSV for sharing with healthcare providers.
-- Configurable target glucose ranges per user profile.
-- Email verification and password reset flows.
+### What I'd Improve With More Time
+- **Exportable Reports**: Add PDF and CSV export for sharing daily/monthly glucose logs with healthcare providers.
+- **Personalized Target Ranges**: Allow users to customize their fasting and post-meal target ranges in profile settings.
+- **Account Recovery & Security**: Add email verification, password reset flows, and refresh-token rotation.
+- **Code Splitting & E2E Tests**: Lazy-load the 3D/Recharts bundles to reduce initial chunk size and add Playwright end-to-end tests.
