@@ -288,11 +288,16 @@ npm run build
 - **Demo Account (Seeded via `npm run db:seed`)**:
   - **Email**: `demo@sweety.health`
   - **Password**: `DemoPass123!`
-- **Screenshots**: Add captured screenshots to `docs/screenshots/` (`login.png`, `dashboard.png`, `readings.png`, `reports.png`) so they render directly on GitHub:
-  - Login Page: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/login.png`
-  - Dashboard Overview: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/dashboard.png`
-  - My Readings: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/readings.png`
-  - Health Reports: `https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/reports.png`
+- **Screenshots**:
+  - **Login Page**: https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/login.png
+  - **Dashboard Overview**: https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/dashboard.png
+  - **My Readings**: https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/readings.png
+  - **Health Reports**: https://github.com/saikiran188/Sweety-/blob/main/docs/screenshots/reports.png
+
+  ![Login Page](docs/screenshots/login.png)
+  ![Dashboard Overview](docs/screenshots/dashboard.png)
+  ![My Readings](docs/screenshots/readings.png)
+  ![Health Reports](docs/screenshots/reports.png)
 - **Screen Recording (2–3 min walkthrough)**:
   - Demo Video URL: `<Add Loom / YouTube / Google Drive link here>`
 
